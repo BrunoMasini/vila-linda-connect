@@ -373,6 +373,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      aniversariantes_do_mes: {
+        Args: { _mes: number }
+        Returns: {
+          dia: number
+          foto_url: string
+          id: string
+          mes: number
+          nome: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

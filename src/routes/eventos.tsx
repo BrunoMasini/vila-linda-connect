@@ -128,15 +128,14 @@ function AniversariantesList() {
   const { data = [], isLoading } = useQuery({
     queryKey: ["aniversariantes", mesAtual],
     queryFn: async (): Promise<Aniversariante[]> => {
-      const { data, error } = await supabase.from("aniversariantes").select("*");
+      const { data, error } = await supabase.rpc("aniversariantes_do_mes", { _mes: mesAtual });
       if (error) throw error;
-      return (data as Aniversariante[])
-        .filter((a) => new Date(a.data_nascimento + "T00:00:00").getMonth() + 1 === mesAtual)
-        .sort(
-          (a, b) =>
-            new Date(a.data_nascimento + "T00:00:00").getDate() -
-            new Date(b.data_nascimento + "T00:00:00").getDate(),
-        );
+      return (data ?? []).map((a) => ({
+        id: a.id,
+        nome: a.nome,
+        foto_url: a.foto_url,
+        data_nascimento: `2000-${String(a.mes).padStart(2, "0")}-${String(a.dia).padStart(2, "0")}`,
+      })) as Aniversariante[];
     },
   });
 
