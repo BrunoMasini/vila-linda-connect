@@ -1,20 +1,27 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { livros } from "@/data/biblia-livros";
-import { getCapitulo } from "@/lib/biblia.functions";
-import { useServerFn } from "@tanstack/react-start";
 import { ChevronLeft } from "lucide-react";
 
 export const Route = createFileRoute("/biblia")({
   head: () => ({
     meta: [
       { title: "Bíblia Sagrada — AD Vila Linda" },
-      { name: "description", content: "Leia a Bíblia Sagrada — Almeida." },
+      { name: "description", content: "Leia a Bíblia Sagrada nas versões ACF, ARC, NTLH, NVI e KJA." },
     ],
   }),
   component: BibliaPage,
 });
+
+const VERSOES = [
+  { id: "acf", sigla: "ACF", nome: "Almeida Corrigida Fiel" },
+  { id: "arc", sigla: "ARC", nome: "Almeida Revista e Corrigida" },
+  { id: "ntlh", sigla: "NTLH", nome: "Nova Tradução na Linguagem de Hoje" },
+  { id: "nvi", sigla: "NVI", nome: "Nova Versão Internacional" },
+  { id: "kja", sigla: "KJA", nome: "King James Atualizada" },
+] as const;
+type VersaoId = (typeof VERSOES)[number]["id"];
 
 function BibliaPage() {
   const [livroAbrev, setLivroAbrev] = useState<string | null>(null);
@@ -22,13 +29,31 @@ function BibliaPage() {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(true);
 
   const livro = livros.find((l) => l.abrev === livroAbrev) ?? null;
-  const fetchCap = useServerFn(getCapitulo);
+  const [versao, setVersao] = useState<VersaoId>("acf");
 
-  const { data: dadosCap, isFetching } = useQuery({
-    queryKey: ["biblia", livroAbrev, capitulo],
-    queryFn: () => fetchCap({ data: { abrev: livroAbrev!, capitulo: capitulo! } }),
-    enabled: !!livroAbrev && !!capitulo,
+  useEffect(() => {
+    const salva = window.localStorage.getItem("biblia-versao");
+    if (salva && VERSOES.some((v) => v.id === salva)) setVersao(salva as VersaoId);
+  }, []);
+
+  const trocarVersao = (v: VersaoId) => {
+    setVersao(v);
+    window.localStorage.setItem("biblia-versao", v);
+  };
+
+  const { data: livroTexto, isFetching, isError } = useQuery({
+    queryKey: ["biblia", versao, livroAbrev],
+    queryFn: async () => {
+      const arquivo = livroAbrev === "jó" ? "job" : livroAbrev!;
+      const res = await fetch(`/biblia/${versao}/${arquivo}.json`);
+      if (!res.ok) throw new Error("Falha ao carregar o livro");
+      return (await res.json()) as string[][];
+    },
+    enabled: !!livroAbrev,
+    staleTime: Infinity,
+    gcTime: Infinity,
   });
+  const dadosCap = livroTexto && capitulo ? livroTexto[capitulo - 1] : undefined;
 
   const at = livros.filter((l) => l.testamento === "AT");
   const nt = livros.filter((l) => l.testamento === "NT");
@@ -40,6 +65,25 @@ function BibliaPage() {
         <h1 className="mt-2 font-display text-3xl font-black text-white sm:text-4xl">
           Bíblia Sagrada
         </h1>
+        <div className="mt-5 flex flex-wrap justify-center gap-2" role="group" aria-label="Versão da Bíblia">
+          {VERSOES.map((v) => (
+            <button
+              key={v.id}
+              type="button"
+              title={v.nome}
+              aria-pressed={versao === v.id}
+              onClick={() => trocarVersao(v.id)}
+              className={`rounded-full border px-4 py-1.5 text-sm font-bold transition ${
+                versao === v.id
+                  ? "border-gold bg-gold text-[color:var(--navy)]"
+                  : "border-white/20 text-white/80 hover:border-gold hover:text-gold"
+              }`}
+            >
+              {v.sigla}
+            </button>
+          ))}
+        </div>
+        <p className="mt-2 text-xs text-white/50">{VERSOES.find((v) => v.id === versao)?.nome}</p>
       </header>
 
       <div className="grid gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
@@ -98,7 +142,8 @@ function BibliaPage() {
                   <ChevronLeft className="h-4 w-4" /> Capítulos
                 </button>
                 <h2 className="font-display text-lg font-black text-white sm:text-2xl">
-                  {livro.nome} {capitulo}
+                  {livro.nome} {capitulo}{" "}
+                  <span className="text-sm font-bold text-gold">{versao.toUpperCase()}</span>
                 </h2>
                 <div className="flex gap-1">
                   <button
@@ -120,13 +165,14 @@ function BibliaPage() {
                 </div>
               </div>
 
-              {isFetching && <p className="py-12 text-center text-white/60">Carregando...</p>}
-              {!isFetching && dadosCap && (
+              {isError && <p className="py-12 text-center text-white/60">Não foi possível carregar este capítulo.</p>}
+              {isFetching && !dadosCap && <p className="py-12 text-center text-white/60">Carregando...</p>}
+              {dadosCap && (
                 <article className="prose-biblia max-w-none space-y-3 text-[17px] leading-[1.85] text-white/90">
-                  {dadosCap.versiculos.map((v) => (
-                    <p key={v.numero}>
-                      <sup className="mr-2 font-bold text-gold">{v.numero}</sup>
-                      {v.texto}
+                  {dadosCap.map((texto, i) => (
+                    <p key={i}>
+                      <sup className="mr-2 font-bold text-gold">{i + 1}</sup>
+                      {texto}
                     </p>
                   ))}
                 </article>

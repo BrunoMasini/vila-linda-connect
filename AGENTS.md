@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Bible text is served from static files public/biblia/<versao>/<abrev>.json (array of chapters of verse strings; "jó" stored as job.json). Why: no dependency on external Bible APIs.

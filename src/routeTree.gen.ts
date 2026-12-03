@@ -9,63 +9,37 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ObraRouteImport } from './routes/obra'
-import { Route as MinisterialRouteImport } from './routes/ministerial'
-import { Route as GaleriaRouteImport } from './routes/galeria'
-import { Route as EventosRouteImport } from './routes/eventos'
-import { Route as CultosRouteImport } from './routes/cultos'
-import { Route as ContatosRouteImport } from './routes/contatos'
-import { Route as BibliaRouteImport } from './routes/biblia'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BibliaRouteImport } from './routes/biblia'
+import { Route as ContatosRouteImport } from './routes/contatos'
+import { Route as CultosRouteImport } from './routes/cultos'
+import { Route as EventosRouteImport } from './routes/eventos'
+import { Route as GaleriaRouteImport } from './routes/galeria'
+import { Route as MinisterialRouteImport } from './routes/ministerial'
+import { Route as ObraRouteImport } from './routes/obra'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as GaleriaIndexRouteImport } from './routes/galeria.index'
 import { Route as GaleriaIdRouteImport } from './routes/galeria.$id'
-import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
-import { Route as AuthenticatedAdminPaginaInicialRouteImport } from './routes/_authenticated/admin.pagina-inicial'
-import { Route as AuthenticatedAdminObraRouteImport } from './routes/_authenticated/admin.obra'
-import { Route as AuthenticatedAdminMidiaRouteImport } from './routes/_authenticated/admin.midia'
-import { Route as AuthenticatedAdminGaleriaRouteImport } from './routes/_authenticated/admin.galeria'
-import { Route as AuthenticatedAdminEventosRouteImport } from './routes/_authenticated/admin.eventos'
-import { Route as AuthenticatedAdminCultosRouteImport } from './routes/_authenticated/admin.cultos'
-import { Route as AuthenticatedAdminContatosRouteImport } from './routes/_authenticated/admin.contatos'
-import { Route as AuthenticatedAdminBiografiasRouteImport } from './routes/_authenticated/admin.biografias'
 import { Route as AuthenticatedAdminAniversariantesRouteImport } from './routes/_authenticated/admin.aniversariantes'
+import { Route as AuthenticatedAdminBiografiasRouteImport } from './routes/_authenticated/admin.biografias'
+import { Route as AuthenticatedAdminContatosRouteImport } from './routes/_authenticated/admin.contatos'
+import { Route as AuthenticatedAdminCultosRouteImport } from './routes/_authenticated/admin.cultos'
+import { Route as AuthenticatedAdminEventosRouteImport } from './routes/_authenticated/admin.eventos'
+import { Route as AuthenticatedAdminGaleriaRouteImport } from './routes/_authenticated/admin.galeria'
+import { Route as AuthenticatedAdminMidiaRouteImport } from './routes/_authenticated/admin.midia'
+import { Route as AuthenticatedAdminObraRouteImport } from './routes/_authenticated/admin.obra'
+import { Route as AuthenticatedAdminPaginaInicialRouteImport } from './routes/_authenticated/admin.pagina-inicial'
 
-const ObraRoute = ObraRouteImport.update({
-  id: '/obra',
-  path: '/obra',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MinisterialRoute = MinisterialRouteImport.update({
-  id: '/ministerial',
-  path: '/ministerial',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GaleriaRoute = GaleriaRouteImport.update({
-  id: '/galeria',
-  path: '/galeria',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EventosRoute = EventosRouteImport.update({
-  id: '/eventos',
-  path: '/eventos',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CultosRoute = CultosRouteImport.update({
-  id: '/cultos',
-  path: '/cultos',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContatosRoute = ContatosRouteImport.update({
-  id: '/contatos',
-  path: '/contatos',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BibliaRoute = BibliaRouteImport.update({
-  id: '/biblia',
-  path: '/biblia',
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -73,14 +47,45 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const BibliaRoute = BibliaRouteImport.update({
+  id: '/biblia',
+  path: '/biblia',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ContatosRoute = ContatosRouteImport.update({
+  id: '/contatos',
+  path: '/contatos',
   getParentRoute: () => rootRouteImport,
+} as any)
+const CultosRoute = CultosRouteImport.update({
+  id: '/cultos',
+  path: '/cultos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventosRoute = EventosRouteImport.update({
+  id: '/eventos',
+  path: '/eventos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GaleriaRoute = GaleriaRouteImport.update({
+  id: '/galeria',
+  path: '/galeria',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MinisterialRoute = MinisterialRouteImport.update({
+  id: '/ministerial',
+  path: '/ministerial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ObraRoute = ObraRouteImport.update({
+  id: '/obra',
+  path: '/obra',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const GaleriaIndexRoute = GaleriaIndexRouteImport.update({
   id: '/',
@@ -92,54 +97,15 @@ const GaleriaIdRoute = GaleriaIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => GaleriaRoute,
 } as any)
-const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
-const AuthenticatedAdminPaginaInicialRoute =
-  AuthenticatedAdminPaginaInicialRouteImport.update({
-    id: '/pagina-inicial',
-    path: '/pagina-inicial',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminObraRoute = AuthenticatedAdminObraRouteImport.update({
-  id: '/obra',
-  path: '/obra',
-  getParentRoute: () => AuthenticatedAdminRoute,
-} as any)
-const AuthenticatedAdminMidiaRoute = AuthenticatedAdminMidiaRouteImport.update({
-  id: '/midia',
-  path: '/midia',
-  getParentRoute: () => AuthenticatedAdminRoute,
-} as any)
-const AuthenticatedAdminGaleriaRoute =
-  AuthenticatedAdminGaleriaRouteImport.update({
-    id: '/galeria',
-    path: '/galeria',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminEventosRoute =
-  AuthenticatedAdminEventosRouteImport.update({
-    id: '/eventos',
-    path: '/eventos',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminCultosRoute =
-  AuthenticatedAdminCultosRouteImport.update({
-    id: '/cultos',
-    path: '/cultos',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminContatosRoute =
-  AuthenticatedAdminContatosRouteImport.update({
-    id: '/contatos',
-    path: '/contatos',
+const AuthenticatedAdminAniversariantesRoute =
+  AuthenticatedAdminAniversariantesRouteImport.update({
+    id: '/aniversariantes',
+    path: '/aniversariantes',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminBiografiasRoute =
@@ -148,10 +114,44 @@ const AuthenticatedAdminBiografiasRoute =
     path: '/biografias',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const AuthenticatedAdminAniversariantesRoute =
-  AuthenticatedAdminAniversariantesRouteImport.update({
-    id: '/aniversariantes',
-    path: '/aniversariantes',
+const AuthenticatedAdminContatosRoute =
+  AuthenticatedAdminContatosRouteImport.update({
+    id: '/contatos',
+    path: '/contatos',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminCultosRoute =
+  AuthenticatedAdminCultosRouteImport.update({
+    id: '/cultos',
+    path: '/cultos',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminEventosRoute =
+  AuthenticatedAdminEventosRouteImport.update({
+    id: '/eventos',
+    path: '/eventos',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminGaleriaRoute =
+  AuthenticatedAdminGaleriaRouteImport.update({
+    id: '/galeria',
+    path: '/galeria',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminMidiaRoute = AuthenticatedAdminMidiaRouteImport.update({
+  id: '/midia',
+  path: '/midia',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminObraRoute = AuthenticatedAdminObraRouteImport.update({
+  id: '/obra',
+  path: '/obra',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminPaginaInicialRoute =
+  AuthenticatedAdminPaginaInicialRouteImport.update({
+    id: '/pagina-inicial',
+    path: '/pagina-inicial',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 
@@ -316,60 +316,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/obra': {
-      id: '/obra'
-      path: '/obra'
-      fullPath: '/obra'
-      preLoaderRoute: typeof ObraRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ministerial': {
-      id: '/ministerial'
-      path: '/ministerial'
-      fullPath: '/ministerial'
-      preLoaderRoute: typeof MinisterialRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/galeria': {
-      id: '/galeria'
-      path: '/galeria'
-      fullPath: '/galeria'
-      preLoaderRoute: typeof GaleriaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/eventos': {
-      id: '/eventos'
-      path: '/eventos'
-      fullPath: '/eventos'
-      preLoaderRoute: typeof EventosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cultos': {
-      id: '/cultos'
-      path: '/cultos'
-      fullPath: '/cultos'
-      preLoaderRoute: typeof CultosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contatos': {
-      id: '/contatos'
-      path: '/contatos'
-      fullPath: '/contatos'
-      preLoaderRoute: typeof ContatosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/biblia': {
-      id: '/biblia'
-      path: '/biblia'
-      fullPath: '/biblia'
-      preLoaderRoute: typeof BibliaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -379,12 +330,68 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/biblia': {
+      id: '/biblia'
+      path: '/biblia'
+      fullPath: '/biblia'
+      preLoaderRoute: typeof BibliaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contatos': {
+      id: '/contatos'
+      path: '/contatos'
+      fullPath: '/contatos'
+      preLoaderRoute: typeof ContatosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cultos': {
+      id: '/cultos'
+      path: '/cultos'
+      fullPath: '/cultos'
+      preLoaderRoute: typeof CultosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/eventos': {
+      id: '/eventos'
+      path: '/eventos'
+      fullPath: '/eventos'
+      preLoaderRoute: typeof EventosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/galeria': {
+      id: '/galeria'
+      path: '/galeria'
+      fullPath: '/galeria'
+      preLoaderRoute: typeof GaleriaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ministerial': {
+      id: '/ministerial'
+      path: '/ministerial'
+      fullPath: '/ministerial'
+      preLoaderRoute: typeof MinisterialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/obra': {
+      id: '/obra'
+      path: '/obra'
+      fullPath: '/obra'
+      preLoaderRoute: typeof ObraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/galeria/': {
       id: '/galeria/'
@@ -400,13 +407,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GaleriaIdRouteImport
       parentRoute: typeof GaleriaRoute
     }
-    '/_authenticated/admin': {
-      id: '/_authenticated/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AuthenticatedAdminRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
       path: '/'
@@ -414,53 +414,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/_authenticated/admin/pagina-inicial': {
-      id: '/_authenticated/admin/pagina-inicial'
-      path: '/pagina-inicial'
-      fullPath: '/admin/pagina-inicial'
-      preLoaderRoute: typeof AuthenticatedAdminPaginaInicialRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/obra': {
-      id: '/_authenticated/admin/obra'
-      path: '/obra'
-      fullPath: '/admin/obra'
-      preLoaderRoute: typeof AuthenticatedAdminObraRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/midia': {
-      id: '/_authenticated/admin/midia'
-      path: '/midia'
-      fullPath: '/admin/midia'
-      preLoaderRoute: typeof AuthenticatedAdminMidiaRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/galeria': {
-      id: '/_authenticated/admin/galeria'
-      path: '/galeria'
-      fullPath: '/admin/galeria'
-      preLoaderRoute: typeof AuthenticatedAdminGaleriaRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/eventos': {
-      id: '/_authenticated/admin/eventos'
-      path: '/eventos'
-      fullPath: '/admin/eventos'
-      preLoaderRoute: typeof AuthenticatedAdminEventosRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/cultos': {
-      id: '/_authenticated/admin/cultos'
-      path: '/cultos'
-      fullPath: '/admin/cultos'
-      preLoaderRoute: typeof AuthenticatedAdminCultosRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/contatos': {
-      id: '/_authenticated/admin/contatos'
-      path: '/contatos'
-      fullPath: '/admin/contatos'
-      preLoaderRoute: typeof AuthenticatedAdminContatosRouteImport
+    '/_authenticated/admin/aniversariantes': {
+      id: '/_authenticated/admin/aniversariantes'
+      path: '/aniversariantes'
+      fullPath: '/admin/aniversariantes'
+      preLoaderRoute: typeof AuthenticatedAdminAniversariantesRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/biografias': {
@@ -470,11 +428,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminBiografiasRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/_authenticated/admin/aniversariantes': {
-      id: '/_authenticated/admin/aniversariantes'
-      path: '/aniversariantes'
-      fullPath: '/admin/aniversariantes'
-      preLoaderRoute: typeof AuthenticatedAdminAniversariantesRouteImport
+    '/_authenticated/admin/contatos': {
+      id: '/_authenticated/admin/contatos'
+      path: '/contatos'
+      fullPath: '/admin/contatos'
+      preLoaderRoute: typeof AuthenticatedAdminContatosRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/cultos': {
+      id: '/_authenticated/admin/cultos'
+      path: '/cultos'
+      fullPath: '/admin/cultos'
+      preLoaderRoute: typeof AuthenticatedAdminCultosRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/eventos': {
+      id: '/_authenticated/admin/eventos'
+      path: '/eventos'
+      fullPath: '/admin/eventos'
+      preLoaderRoute: typeof AuthenticatedAdminEventosRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/galeria': {
+      id: '/_authenticated/admin/galeria'
+      path: '/galeria'
+      fullPath: '/admin/galeria'
+      preLoaderRoute: typeof AuthenticatedAdminGaleriaRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/midia': {
+      id: '/_authenticated/admin/midia'
+      path: '/midia'
+      fullPath: '/admin/midia'
+      preLoaderRoute: typeof AuthenticatedAdminMidiaRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/obra': {
+      id: '/_authenticated/admin/obra'
+      path: '/obra'
+      fullPath: '/admin/obra'
+      preLoaderRoute: typeof AuthenticatedAdminObraRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/pagina-inicial': {
+      id: '/_authenticated/admin/pagina-inicial'
+      path: '/pagina-inicial'
+      fullPath: '/admin/pagina-inicial'
+      preLoaderRoute: typeof AuthenticatedAdminPaginaInicialRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
   }
